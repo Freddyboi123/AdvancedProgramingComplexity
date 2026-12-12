@@ -1,0 +1,96 @@
+
+============================================================
+                       LINKEDLIST
+                  (Node-based storage)
+============================================================
+
+  THE LIST
+  +----------------------+
+  | head ----------------|------+
+  | tail ----------------|---------------------------+
+  +----------------------+      |                    |
+                                |                    |
+                                v                    |
+  NODE 1 (HEAD)                 |                    |
+  +----------------------+     |                    |
+  | Student: Freddy      |<----+                    |
+  | ID: 123              |                          |
+  | previous: null       |                          |
+  | next: Node 2         |------------------+       |
+  +----------------------+                  |       |
+                                            |       |
+                                            v       |
+  NODE 2                                    |       |
+  +----------------------+                  |       |
+  | Student: Alice       |<-----------------+       |
+  | ID: 456              |                          |
+  | previous: Node 1     |                          |
+  | next: Node 3         |------------------+       |
+  +----------------------+                  |       |
+                                            |       |
+                                            v       |
+  NODE 3 (TAIL)                             |       |
+  +----------------------+                  |       |
+  | Student: John        |<-----------------+       |
+  | ID: 789              |<-------------------------+
+  | previous: Node 2     |
+  | next: null           |
+  +----------------------+
+
+
+  head -> Node 1 (Freddy)
+  tail -> Node 3 (John)
+
+  Node 1 -> Node 2 -> Node 3
+  Node 3 -> Node 2 -> Node 1 (previous references)
+
+
+============================================================
+                        ARRAYDEQUE
+                   (Array-based storage)
+============================================================
+
+  THE DEQUE
+  +----------------------+
+  | head = 2             |
+  | tail = 5             |
+  | elements ------------|---------------------------+
+  +----------------------+                           |
+                                                     |
+                                                     v
+                  UNDERLYING CIRCULAR ARRAY
+
+  Index:    0      1      2      3      4      5      6      7
+         +------+------+------+------+------+------+------+------+
+  Array: |      |      |  10  |  20  |  30  |      |      |      |
+         +------+------+------+------+------+------+------+------+
+                         ^                    ^
+                         |                    |
+                        HEAD                 TAIL
+
+
+  head = index 2 (first element)
+  tail = index 5 (next available position at the back)
+
+  The array is circular:
+  When the end is reached, it wraps around to index 0.
+
+
+============================================================
+                         DIFFERENCE
+============================================================
+
+  LINKEDLIST:
+  - The List knows its first and last nodes.
+  - Each Node knows its previous and next Node.
+  - Nodes are separate objects in memory.
+  - Connections are made using references.
+
+  ARRAYDEQUE:
+  - The Deque knows its head and tail indices.
+  - Elements are stored directly in an underlying array.
+  - Elements do NOT know about neighbouring elements.
+  - Positions are managed using array indices.
+
+
+============================================================

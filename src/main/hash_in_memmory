@@ -1,0 +1,51 @@
+
+                       HASH TABLE
+                    (Underlying Array)
+
+             ┌────────┬────────┬────────┬────────┐
+Index        │   0    │   1    │   2    │   3    │
+             └───┬────┴───┬────┴───┬────┴───┬────┘
+                 │        │        │        │
+                 ▼        ▼        ▼        ▼
+               null     NODE     NODE     null
+                          │        │
+                          │        │
+                   ┌──────┴───┐ ┌──┴────────┐
+                   │  NODE 1  │ │  NODE 1   │
+                   ├──────────┤ ├───────────┤
+                   │ Student: │ │ Student:  │
+                   │ Freddy   │ │ Alice     │
+                   │ ID: 123  │ │ ID: 456   │
+                   │          │ │           │
+                   │ next:    │ │ next:     │
+                   │    │     │ │   null    │
+                   └────┼─────┘ └───────────┘
+                        │
+                        ▼
+                   ┌──────────┐
+                   │  NODE 2  │
+                   ├──────────┤
+                   │ Student: │
+                   │ John     │
+                   │ ID: 789  │
+                   │          │
+                   │ next:    │
+                   │   null   │
+                   └──────────┘
+
+
+STRUCTURE:
+
+Bucket 0: null
+
+Bucket 1: Node (Freddy) -> Node (John) -> null
+
+Bucket 2: Node (Alice) -> null
+
+Bucket 3: null
+
+
+Each Node contains:
+  - Hash code
+  - Reference to Student (key)
+  - Reference to next Node

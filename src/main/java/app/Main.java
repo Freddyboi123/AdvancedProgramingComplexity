@@ -11,26 +11,42 @@ import java.util.TreeSet;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     static void main() {
-             Builder builder = new Builder();
-             Executor executor = new Executor();
+    
+            Builder builder = new Builder();
+            Executor executor = new Executor();
 
-             ArrayList<Integer> arrayList = new ArrayList<>();
-             LinkedList<Integer> linkedList = new LinkedList<>();
+            ArrayList<Integer> arrayList = new ArrayList<>();
+            LinkedList<Integer> linkedList = new LinkedList<>();
 
-             builder.fillList(arrayList,500000);
-             builder.fillList(linkedList, 500000);
+            builder.fillList(arrayList,500000);
+            builder.fillList(linkedList, 500000);
 
-             executor.getIndex(arrayList, 250000);
-             executor.getIndex(linkedList,250000);
+            // O(1)
+            executor.getIndex(arrayList, 250000);
+            // O(n)
+            executor.getIndex(linkedList,250000);
 
-             executor.add(arrayList,99,250000);
-             executor.add(linkedList,99,250000);
 
-             executor.remove(arrayList, 250000);
-             executor.remove(linkedList, 250000);
+            // in the arraylist it takes O(1) to find the index, but O(n) to shift the elements to make room for the new element, so overall O(n)
+            //O(n)
+            executor.add(arrayList,99,250000);
+            // in the linkedlist it takes O(n) to walk to the node, but O(1) to insert and make the new pointers, so overall O(n)
+            // O(n)
+            executor.add(linkedList,99,250000);
+            
+            
+            //O(n)
+            executor.remove(arrayList, 250000);
+            //O(n)
+            executor.remove(linkedList, 250000);
 
-             executor.addToFrontLoop(arrayList);
-             executor.addToFrontLoop(linkedList);
+            // each addFirst shifts all n elements: 10000 x O(n)
+            executor.addToFrontLoop(arrayList);
+            // each addFirst just links a new head node: 10000 x O(1)
+            executor.addToFrontLoop(linkedList);
+
+            //sidenote: adding to the end of an ArrayList is O(1) amortized 
+            // adding to a LinkedList is just O(1) since the size of the List will never have to expanded with more then 1.
 
 //-----------------------------------------------------------------
 
@@ -40,14 +56,25 @@ public class Main {
             builder.fillList(arrayList2, 500000);
             builder.fillSet(hashSet, 500000);
 
+            // O(n) This is best case, it will function like a O(1) since its the first ellement
             executor.contains(arrayList2,0);
+            // Always O(1)
             executor.contains(hashSet,0);
 
+            // O(n) This is worst case, it will function like a O(n) since its the last ellement
             executor.contains(arrayList2,499999);
+            // Always O(1)
             executor.contains(hashSet,499999);
 
+            // missing element are always worst case, so O(n) for the ArrayList
             executor.contains(arrayList2,1499999);
+            // Always O(1)
             executor.contains(hashSet,1499999);
+
+
+
+
+
 
         //-----------------------------------------------------------------
 
